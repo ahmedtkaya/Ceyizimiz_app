@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p design_extract)",
+      "Bash(tar -xzf webfetch-1781122523708-ogfnlj.bin -C design_extract)",
+      "Bash(curl -s -o Figtree-Regular.ttf 'https://fonts.gstatic.com/s/figtree/v9/_Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_d_QF5e.ttf')",
+      "Bash(curl -s -o Figtree-Medium.ttf 'https://fonts.gstatic.com/s/figtree/v9/_Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_dNQF5e.ttf')",
+      "Bash(curl -s -o Figtree-SemiBold.ttf 'https://fonts.gstatic.com/s/figtree/v9/_Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_ehR15e.ttf')",
+      "Bash(curl -s -o Figtree-Bold.ttf 'https://fonts.gstatic.com/s/figtree/v9/_Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_eYR15e.ttf')",
+      "Bash(curl -s -o Figtree-ExtraBold.ttf 'https://fonts.gstatic.com/s/figtree/v9/_Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_f_R15e.ttf')"
+    ]
+  }
+}
