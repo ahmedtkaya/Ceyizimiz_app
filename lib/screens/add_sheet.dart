@@ -11,7 +11,7 @@ void showAddSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
     isScrollControlled: true,
-    backgroundColor: AppColors.cream,
+    backgroundColor: context.c.cream,
     barrierColor: const Color(0x593C4337),
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     builder: (_) => _AddSheet(state: state),
@@ -79,15 +79,15 @@ class _AddSheetState extends State<_AddSheet> {
               child: Container(
                 width: 40,
                 height: 5,
-                decoration: BoxDecoration(color: AppColors.knobOff, borderRadius: BorderRadius.circular(999)),
+                decoration: BoxDecoration(color: context.c.knobOff, borderRadius: BorderRadius.circular(999)),
               ),
             ),
             const SizedBox(height: 14),
             Text('Yeni ürün ekle', style: serif(25)),
             const SizedBox(height: 16),
-            _label('Ürün adı'),
+            _label(context, 'Ürün adı'),
             const SizedBox(height: 6),
-            TextField(controller: _name, style: body(15), decoration: fieldDecoration('örn. Kahve makinesi')),
+            TextField(controller: _name, style: body(15), decoration: fieldDecoration(context, 'örn. Kahve makinesi')),
             const SizedBox(height: 14),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,14 +96,14 @@ class _AddSheetState extends State<_AddSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _label('Fiyat (₺)'),
+                      _label(context, 'Fiyat (₺)'),
                       const SizedBox(height: 6),
                       TextField(
                         controller: _price,
                         keyboardType: TextInputType.number,
                         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                         style: body(15),
-                        decoration: fieldDecoration('0'),
+                        decoration: fieldDecoration(context, '0'),
                       ),
                     ],
                   ),
@@ -113,16 +113,16 @@ class _AddSheetState extends State<_AddSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _label('Mağaza'),
+                      _label(context, 'Mağaza'),
                       const SizedBox(height: 6),
-                      TextField(controller: _store, style: body(15), decoration: fieldDecoration('örn. Karaca')),
+                      TextField(controller: _store, style: body(15), decoration: fieldDecoration(context, 'örn. Karaca')),
                     ],
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 16),
-            _label('Kategori'),
+            _label(context, 'Kategori'),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -133,13 +133,13 @@ class _AddSheetState extends State<_AddSheet> {
               ],
             ),
             const SizedBox(height: 16),
-            _label('Not (opsiyonel)'),
+            _label(context, 'Not (opsiyonel)'),
             const SizedBox(height: 6),
             TextField(
               controller: _note,
               maxLines: 2,
               style: body(15),
-              decoration: fieldDecoration('örn. Krem rengi olan model'),
+              decoration: fieldDecoration(context, 'örn. Krem rengi olan model'),
             ),
             const SizedBox(height: 22),
             GestureDetector(
@@ -148,18 +148,18 @@ class _AddSheetState extends State<_AddSheet> {
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 decoration: BoxDecoration(
-                  color: _saving ? AppColors.sageSoft : AppColors.sage,
+                  color: _saving ? context.c.sageSoft : context.c.sage,
                   borderRadius: BorderRadius.circular(999),
                   boxShadow: const [BoxShadow(color: Color(0x4D5E7857), blurRadius: 16, offset: Offset(0, 6))],
                 ),
                 alignment: Alignment.center,
                 child: _saving
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 20,
                         height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.cream),
+                        child: CircularProgressIndicator(strokeWidth: 2.5, color: context.c.onSage),
                       )
-                    : Text('Listeye Ekle', style: body(15, color: AppColors.cream, weight: FontWeight.w700)),
+                    : Text('Listeye Ekle', style: body(15, color: context.c.onSage, weight: FontWeight.w700)),
               ),
             ),
           ],
@@ -168,5 +168,6 @@ class _AddSheetState extends State<_AddSheet> {
     );
   }
 
-  Widget _label(String text) => Text(text, style: body(12.5, color: AppColors.muted, weight: FontWeight.w700));
+  Widget _label(BuildContext context, String text) =>
+      Text(text, style: body(12.5, color: context.c.muted, weight: FontWeight.w700));
 }

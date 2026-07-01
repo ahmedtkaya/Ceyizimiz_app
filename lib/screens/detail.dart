@@ -15,7 +15,7 @@ class DetailScreen extends StatelessWidget {
     final cat = catOf(item.cat);
     final byName = state.nameOf(item);
     return Container(
-      color: AppColors.cream,
+      color: context.c.cream,
       child: SafeArea(
         bottom: false,
         child: ListView(
@@ -25,20 +25,23 @@ class DetailScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 _circleButton(
+                  context,
                   onTap: state.closeDetail,
-                  child: const Icon(Icons.arrow_back_ios_new, size: 18, color: AppColors.text),
+                  child: Icon(Icons.arrow_back_ios_new, size: 18, color: context.c.text),
                 ),
                 Row(
                   children: [
                     _circleButton(
+                      context,
                       onTap: () => _confirmDelete(context, state),
-                      child: const Icon(Icons.delete_outline, size: 19, color: AppColors.warnIcon),
+                      child: Icon(Icons.delete_outline, size: 19, color: context.c.warnIcon),
                     ),
                     const SizedBox(width: 10),
                     _circleButton(
+                      context,
                       onTap: () => state.toggleFav(item),
                       child: Icon(item.fav ? Icons.favorite : Icons.favorite_border,
-                          size: 19, color: item.fav ? AppColors.heart : AppColors.heartIdle),
+                          size: 19, color: item.fav ? context.c.heart : context.c.heartIdle),
                     ),
                   ],
                 ),
@@ -47,33 +50,34 @@ class DetailScreen extends StatelessWidget {
             const SizedBox(height: 16),
             Container(
               height: 230,
-              decoration: BoxDecoration(color: cat.tint, borderRadius: BorderRadius.circular(26)),
+              decoration: BoxDecoration(color: cat.tintFor(context), borderRadius: BorderRadius.circular(26)),
               alignment: Alignment.center,
-              child: Text(item.initial, style: serif(86, color: cat.deep, height: 1)),
+              child: Text(item.initial, style: serif(86, color: cat.deepFor(context), height: 1)),
             ),
             const SizedBox(height: 18),
             Row(
               children: [
-                _badge(item.cat, AppColors.sageChipBg, AppColors.sage),
+                _badge(context, item.cat, context.c.sageChipBg, context.c.sage),
                 const SizedBox(width: 8),
                 _badge(
+                  context,
                   item.done ? 'Alındı' : 'Alınacak',
-                  item.done ? AppColors.sage : AppColors.pendingBadgeBg,
-                  item.done ? AppColors.cream : AppColors.pendingBadgeFg,
+                  item.done ? context.c.sage : context.c.pendingBadgeBg,
+                  item.done ? context.c.onSage : context.c.pendingBadgeFg,
                 ),
               ],
             ),
             const SizedBox(height: 10),
             Text(item.name, style: serif(30, height: 1.15)),
             const SizedBox(height: 8),
-            Text(fmtTl(item.price), style: body(22, color: AppColors.sage, weight: FontWeight.w800)),
+            Text(fmtTl(item.price), style: body(22, color: context.c.sage, weight: FontWeight.w800)),
             const SizedBox(height: 14),
             Row(
               children: [
                 Avatar(initial: state.initialOf(byName, '?'), isP1: state.isMine(item), size: 26, fontSize: 12),
                 const SizedBox(width: 8),
                 Text.rich(TextSpan(
-                  style: body(13.5, color: AppColors.muted),
+                  style: body(13.5, color: context.c.muted),
                   children: [
                     TextSpan(text: byName, style: body(13.5, weight: FontWeight.w700)),
                     const TextSpan(text: ' listeye ekledi'),
@@ -93,20 +97,20 @@ class DetailScreen extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Mağaza', style: body(13.5, color: AppColors.muted)),
+                        Text('Mağaza', style: body(13.5, color: context.c.muted)),
                         Text(item.store, style: body(13.5, weight: FontWeight.w700)),
                       ],
                     ),
                   ),
                   if (item.note.isNotEmpty) ...[
                     const SizedBox(height: 6),
-                    const Divider(color: AppColors.divider, height: 1),
+                    Divider(color: context.c.divider, height: 1),
                     const SizedBox(height: 12),
                     Text('NOT',
-                        style: body(11.5, color: AppColors.muted, weight: FontWeight.w700, letterSpacing: 0.58)),
+                        style: body(11.5, color: context.c.muted, weight: FontWeight.w700, letterSpacing: 0.58)),
                     const SizedBox(height: 5),
                     Text('"${item.note}"',
-                        style: body(14, color: AppColors.noteText, height: 1.55)
+                        style: body(14, color: context.c.noteText, height: 1.55)
                             .copyWith(fontStyle: FontStyle.italic)),
                   ],
                 ],
@@ -118,15 +122,15 @@ class DetailScreen extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 decoration: BoxDecoration(
-                  color: item.done ? Colors.white : AppColors.sage,
+                  color: item.done ? context.c.card : context.c.sage,
                   borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: AppColors.sage, width: 1.5),
+                  border: Border.all(color: context.c.sage, width: 1.5),
                 ),
                 alignment: Alignment.center,
                 child: Text(
                   item.done ? 'Alınacak olarak işaretle' : 'Alındı olarak işaretle',
                   style: body(15,
-                      color: item.done ? AppColors.sage : AppColors.cream, weight: FontWeight.w700),
+                      color: item.done ? context.c.sage : context.c.onSage, weight: FontWeight.w700),
                 ),
               ),
             ),
@@ -140,7 +144,7 @@ class DetailScreen extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.cream,
+        backgroundColor: context.c.cream,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
         title: Text('Ürünü sil', style: serif(22)),
         content: Text('"${item.name}" listeden kalıcı olarak silinsin mi?',
@@ -148,11 +152,11 @@ class DetailScreen extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text('Vazgeç', style: body(14, color: AppColors.muted, weight: FontWeight.w700)),
+            child: Text('Vazgeç', style: body(14, color: context.c.muted, weight: FontWeight.w700)),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text('Sil', style: body(14, color: AppColors.warnTitle, weight: FontWeight.w700)),
+            child: Text('Sil', style: body(14, color: context.c.warnTitle, weight: FontWeight.w700)),
           ),
         ],
       ),
@@ -162,23 +166,23 @@ class DetailScreen extends StatelessWidget {
     }
   }
 
-  Widget _circleButton({required VoidCallback onTap, required Widget child}) {
+  Widget _circleButton(BuildContext context, {required VoidCallback onTap, required Widget child}) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
         width: 40,
         height: 40,
-        decoration: const BoxDecoration(
-          color: Colors.white,
+        decoration: BoxDecoration(
+          color: context.c.card,
           shape: BoxShape.circle,
-          boxShadow: [BoxShadow(color: Color(0x1A60563C), blurRadius: 10, offset: Offset(0, 2))],
+          boxShadow: const [BoxShadow(color: Color(0x1A60563C), blurRadius: 10, offset: Offset(0, 2))],
         ),
         child: Center(child: child),
       ),
     );
   }
 
-  Widget _badge(String label, Color bg, Color fg) {
+  Widget _badge(BuildContext context, String label, Color bg, Color fg) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),

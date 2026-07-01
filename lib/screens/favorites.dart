@@ -16,7 +16,7 @@ class FavoritesScreen extends StatelessWidget {
       children: [
         Text('Favoriler', style: serif(30)),
         const SizedBox(height: 2),
-        Text('Birlikte beğendikleriniz', style: body(13, color: AppColors.muted)),
+        Text('Birlikte beğendikleriniz', style: body(13, color: context.c.muted)),
         if (favs.isEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(30, 90, 30, 0),
@@ -29,7 +29,7 @@ class FavoritesScreen extends StatelessWidget {
                 Text(
                   'Listenizden kalbe dokunarak beğendiğiniz ürünleri burada toplayın.',
                   textAlign: TextAlign.center,
-                  style: body(13.5, color: AppColors.muted, height: 1.5),
+                  style: body(13.5, color: context.c.muted, height: 1.5),
                 ),
               ],
             ),
@@ -64,7 +64,7 @@ class _FavCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(9),
         decoration:
-            BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), boxShadow: kCardShadow),
+            BoxDecoration(color: context.c.card, borderRadius: BorderRadius.circular(20), boxShadow: cardShadowOf(context)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -73,9 +73,9 @@ class _FavCard extends StatelessWidget {
                 children: [
                   Container(
                     width: double.infinity,
-                    decoration: BoxDecoration(color: cat.tint, borderRadius: BorderRadius.circular(14)),
+                    decoration: BoxDecoration(color: cat.tintFor(context), borderRadius: BorderRadius.circular(14)),
                     alignment: Alignment.center,
-                    child: Text(item.initial, style: serif(40, color: cat.deep, height: 1)),
+                    child: Text(item.initial, style: serif(40, color: cat.deepFor(context), height: 1)),
                   ),
                   Positioned(
                     top: 8,
@@ -85,8 +85,8 @@ class _FavCard extends StatelessWidget {
                       child: Container(
                         width: 30,
                         height: 30,
-                        decoration: const BoxDecoration(color: Color(0xD9FFFFFF), shape: BoxShape.circle),
-                        child: const Icon(Icons.favorite, size: 16, color: AppColors.heart),
+                        decoration: BoxDecoration(color: context.c.card, shape: BoxShape.circle),
+                        child: Icon(Icons.favorite, size: 16, color: context.c.heart),
                       ),
                     ),
                   ),
@@ -109,8 +109,8 @@ class _FavCard extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(fmtTl(item.price), style: body(13, color: AppColors.sage, weight: FontWeight.w700)),
-                      Text(item.cat, style: body(11, color: AppColors.faint)),
+                      Text(fmtTl(item.price), style: body(13, color: context.c.sage, weight: FontWeight.w700)),
+                      Text(item.cat, style: body(11, color: context.c.faint)),
                     ],
                   ),
                 ],

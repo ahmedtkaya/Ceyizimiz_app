@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'api/api_client.dart';
+import 'api/settings_store.dart';
 import 'api/token_store.dart';
 import 'models.dart';
 
@@ -11,12 +12,14 @@ enum AppTab { home, list, favs, shopping, budget, profile }
 enum AuthPhase { booting, loggedOut, ready }
 
 class AppState extends ChangeNotifier {
-  AppState({ApiClient? api, TokenStore? tokens})
-      : tokens = tokens ?? TokenStore() {
+  AppState({ApiClient? api, TokenStore? tokens, SettingsStore? settings})
+      : tokens = tokens ?? TokenStore(),
+        settings = settings ?? SettingsStore() {
     this.api = api ?? ApiClient(this.tokens, onSessionExpired: forceLogout);
   }
 
   final TokenStore tokens;
+  final SettingsStore settings;
   late final ApiClient api;
 
   AuthPhase phase = AuthPhase.booting;
@@ -38,6 +41,10 @@ class AppState extends ChangeNotifier {
   String get p2 => couple?.partnerName ?? '';
   bool get notif => me?.notificationsEnabled ?? true;
   int get budget => couple?.budget ?? 0;
+
+  // ── tema (cihazda yerel) ──
+  bool get isDark => settings.isDark;
+  ThemeMode get themeMode => settings.isDark ? ThemeMode.dark : ThemeMode.light;
 
   String get coupleLabel => '${p1.isEmpty ? 'Siz' : p1} & ${p2.isEmpty ? 'Partneriniz' : p2}';
   bool isMine(Product p) => p.addedBy == me?.id;
@@ -81,6 +88,7 @@ class AppState extends ChangeNotifier {
 
   // ── oturum yaşam döngüsü ──
   Future<void> bootstrap() async {
+    await settings.load();
     await tokens.load();
     if (!tokens.hasSession) {
       phase = AuthPhase.loggedOut;
@@ -351,6 +359,15 @@ class AppState extends ChangeNotifier {
     }
     notifyListeners();
   }
+
+  // Tema tercihi yalnızca cihazda saklanır (backend'e gitmez).
+  Future<void> setDarkMode(bool value) async {
+    if (settings.isDark == value) return;
+    await settings.save(value);
+    notifyListeners();
+  }
+
+  Future<void> toggleDarkMode() => setDarkMode(!settings.isDark);
 
   Future<String?> createInviteUrl() async {
     try {

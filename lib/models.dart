@@ -4,16 +4,26 @@ class CategoryDef {
   final String name;
   final Color tint;
   final Color deep;
-  const CategoryDef(this.name, this.tint, this.deep);
+  final Color tintDark;
+  final Color deepDark;
+  const CategoryDef(this.name, this.tint, this.deep, this.tintDark, this.deepDark);
+
+  /// Yüzeyin parlaklığına göre uygun arka plan tonunu döndürür.
+  Color tintFor(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark ? tintDark : tint;
+
+  /// Yüzeyin parlaklığına göre uygun ön (baş harf/ikon) rengini döndürür.
+  Color deepFor(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark ? deepDark : deep;
 }
 
 const kCats = [
-  CategoryDef('Mutfak', Color(0xFFEFDFC0), Color(0xFFA07E3D)),
-  CategoryDef('Beyaz Eşya', Color(0xFFE2E2D8), Color(0xFF71776A)),
-  CategoryDef('Yatak Odası', Color(0xFFECD8D0), Color(0xFFA4705D)),
-  CategoryDef('Banyo', Color(0xFFD7E3E0), Color(0xFF5E837C)),
-  CategoryDef('Salon', Color(0xFFDFE6CE), Color(0xFF6D7F52)),
-  CategoryDef('Elektronik', Color(0xFFDDDCE7), Color(0xFF6B6A88)),
+  CategoryDef('Mutfak', Color(0xFFEFDFC0), Color(0xFFA07E3D), Color(0xFF3A3323), Color(0xFFCBA968)),
+  CategoryDef('Beyaz Eşya', Color(0xFFE2E2D8), Color(0xFF71776A), Color(0xFF33342E), Color(0xFFA0A594)),
+  CategoryDef('Yatak Odası', Color(0xFFECD8D0), Color(0xFFA4705D), Color(0xFF3B302B), Color(0xFFD69A85)),
+  CategoryDef('Banyo', Color(0xFFD7E3E0), Color(0xFF5E837C), Color(0xFF2C3634), Color(0xFF8FB3AB)),
+  CategoryDef('Salon', Color(0xFFDFE6CE), Color(0xFF6D7F52), Color(0xFF33382B), Color(0xFFA0B37E)),
+  CategoryDef('Elektronik', Color(0xFFDDDCE7), Color(0xFF6B6A88), Color(0xFF33323C), Color(0xFF9E9CC0)),
 ];
 
 CategoryDef catOf(String name) => kCats.firstWhere((c) => c.name == name, orElse: () => kCats.first);

@@ -69,7 +69,7 @@ class _AuthScreenState extends State<AuthScreen> {
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
     return Scaffold(
-      backgroundColor: AppColors.onboarding,
+      backgroundColor: context.c.onboarding,
       resizeToAvoidBottomInset: true,
       body: Stack(
         children: [
@@ -92,12 +92,12 @@ class _AuthScreenState extends State<AuthScreen> {
                   const SizedBox(height: 18),
                   Text.rich(
                     TextSpan(
-                      style: serif(38, color: AppColors.cream, height: 1.12),
+                      style: serif(38, color: context.c.onSage, height: 1.12),
                       children: [
                         const TextSpan(text: 'Yeni yuvanızı '),
                         TextSpan(
                             text: 'birlikte',
-                            style: serif(38, color: AppColors.cream, fontStyle: FontStyle.italic, height: 1.12)),
+                            style: serif(38, color: context.c.onSage, fontStyle: FontStyle.italic, height: 1.12)),
                         const TextSpan(text: ' hazırlayın'),
                       ],
                     ),
@@ -167,19 +167,19 @@ class _AuthScreenState extends State<AuthScreen> {
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(vertical: 17),
                       decoration: BoxDecoration(
-                        color: state.busy ? const Color(0xCCF8F3E7) : AppColors.ctaCream,
+                        color: state.busy ? const Color(0xCCF8F3E7) : context.c.ctaCream,
                         borderRadius: BorderRadius.circular(999),
                         boxShadow: const [BoxShadow(color: Color(0x26000000), blurRadius: 24, offset: Offset(0, 8))],
                       ),
                       alignment: Alignment.center,
                       child: state.busy
-                          ? const SizedBox(
+                          ? SizedBox(
                               width: 20,
                               height: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.sageDeep),
+                              child: CircularProgressIndicator(strokeWidth: 2.5, color: context.c.sageDeep),
                             )
                           : Text(_isLogin ? 'Giriş Yap' : 'Listemizi Oluşturalım',
-                              style: body(16, color: AppColors.sageDeep, weight: FontWeight.w800)),
+                              style: body(16, color: context.c.sageDeep, weight: FontWeight.w800)),
                     ),
                   ),
                 ],
@@ -222,13 +222,13 @@ class _AuthScreenState extends State<AuthScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 11),
           decoration: BoxDecoration(
-            color: active ? AppColors.ctaCream : Colors.transparent,
+            color: active ? context.c.ctaCream : Colors.transparent,
             borderRadius: BorderRadius.circular(999),
           ),
           alignment: Alignment.center,
           child: Text(label,
               style: body(14,
-                  color: active ? AppColors.sageDeep : const Color(0xBFFAF6EC),
+                  color: active ? context.c.sageDeep : const Color(0xBFFAF6EC),
                   weight: active ? FontWeight.w800 : FontWeight.w600)),
         ),
       ),
@@ -256,7 +256,7 @@ class _AuthScreenState extends State<AuthScreen> {
       style: body(15, weight: FontWeight.w600),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: body(15, color: AppColors.sand),
+        hintStyle: body(15, color: context.c.sand),
         filled: true,
         fillColor: const Color(0xF2FAF6EC),
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),

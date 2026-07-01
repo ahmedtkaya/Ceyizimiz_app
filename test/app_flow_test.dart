@@ -1,4 +1,5 @@
 import 'package:ceyizimiz/api/api_client.dart';
+import 'package:ceyizimiz/api/settings_store.dart';
 import 'package:ceyizimiz/api/token_store.dart';
 import 'package:ceyizimiz/app_state.dart';
 import 'package:ceyizimiz/main.dart';
@@ -34,6 +35,20 @@ class FakeTokenStore extends TokenStore {
     _a = null;
     _r = null;
   }
+}
+
+/// Bellek içi ayar deposu; testlerde secure_storage platform kanalına gitmez.
+class FakeSettingsStore extends SettingsStore {
+  bool _d = false;
+
+  @override
+  bool get isDark => _d;
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> save(bool value) async => _d = value;
 }
 
 /// Backend'in `/api/v1` sözleşmesini in-memory taklit eder.
@@ -162,7 +177,7 @@ void main() {
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     final tokens = FakeTokenStore();
-    final state = AppState(api: FakeApi(tokens), tokens: tokens);
+    final state = AppState(api: FakeApi(tokens), tokens: tokens, settings: FakeSettingsStore());
     await tester.pumpWidget(CeyizimizApp(state: state));
     await tester.pumpAndSettle();
   }
@@ -291,5 +306,20 @@ void main() {
     await tester.pump();
     expect(find.text('Davet bağlantısı kopyalandı'), findsOneWidget);
     await tester.pumpAndSettle(const Duration(seconds: 2));
+  });
+
+  testWidgets('dark mode toggle switches theme mode', (tester) async {
+    await login(tester);
+    await tester.tap(find.text('Profil'));
+    await tester.pumpAndSettle();
+
+    expect(appStateOf(tester).isDark, isFalse);
+    expect(tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode, ThemeMode.light);
+
+    await tester.tap(find.text('Karanlık Mod'));
+    await tester.pumpAndSettle();
+
+    expect(appStateOf(tester).isDark, isTrue);
+    expect(tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode, ThemeMode.dark);
   });
 }

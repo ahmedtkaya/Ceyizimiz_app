@@ -15,7 +15,7 @@ class HomeScreen extends StatelessWidget {
     final state = AppScope.of(context);
     return RefreshIndicator(
       onRefresh: state.refreshAll,
-      color: AppColors.sage,
+      color: context.c.sage,
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 130),
@@ -28,7 +28,7 @@ class HomeScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('HOŞ GELDİNİZ',
-                      style: body(13, color: AppColors.muted, weight: FontWeight.w600, letterSpacing: 0.52)),
+                      style: body(13, color: context.c.muted, weight: FontWeight.w600, letterSpacing: 0.52)),
                   const SizedBox(height: 2),
                   Text(state.coupleLabel,
                       maxLines: 1, overflow: TextOverflow.ellipsis, style: serif(32, height: 1.1)),
@@ -41,10 +41,10 @@ class HomeScreen extends StatelessWidget {
               height: 38,
               child: Stack(
                 children: [
-                  Avatar(initial: state.p1Initial, isP1: true, borderColor: AppColors.cream, borderWidth: 2),
+                  Avatar(initial: state.p1Initial, isP1: true, borderColor: context.c.scaffoldBg, borderWidth: 2),
                   Positioned(
                     left: 28,
-                    child: Avatar(initial: state.p2Initial, isP1: false, borderColor: AppColors.cream, borderWidth: 2),
+                    child: Avatar(initial: state.p2Initial, isP1: false, borderColor: context.c.scaffoldBg, borderWidth: 2),
                   ),
                 ],
               ),
@@ -52,7 +52,7 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 18),
-        _progressCard(state),
+        _progressCard(context, state),
         const SizedBox(height: 26),
         Row(
           crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -62,7 +62,7 @@ class HomeScreen extends StatelessWidget {
             Expanded(child: Text('Kategoriler', style: serif(22))),
             GestureDetector(
               onTap: () => state.openCategory('Tümü'),
-              child: Text('Tümünü gör', style: body(12.5, color: AppColors.sageSoft, weight: FontWeight.w600)),
+              child: Text('Tümünü gör', style: body(12.5, color: context.c.sageSoft, weight: FontWeight.w600)),
             ),
           ],
         ),
@@ -74,7 +74,7 @@ class HomeScreen extends StatelessWidget {
           childAspectRatio: 1.32,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          children: [for (final cat in kCats) _categoryCard(state, cat)],
+          children: [for (final cat in kCats) _categoryCard(context, state, cat)],
         ),
         const SizedBox(height: 26),
         Text('Son eklenenler', style: serif(22)),
@@ -83,7 +83,7 @@ class HomeScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
             child: Center(
-              child: Text('Henüz ürün eklemediniz.', style: body(13.5, color: AppColors.muted)),
+              child: Text('Henüz ürün eklemediniz.', style: body(13.5, color: context.c.muted)),
             ),
           )
         else
@@ -94,7 +94,7 @@ class HomeScreen extends StatelessWidget {
               clipBehavior: Clip.none,
               itemCount: state.recentItems.length,
               separatorBuilder: (_, _) => const SizedBox(width: 12),
-              itemBuilder: (context, i) => _recentCard(state, state.recentItems[i]),
+              itemBuilder: (context, i) => _recentCard(context, state, state.recentItems[i]),
             ),
           ),
       ],
@@ -102,11 +102,11 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _progressCard(AppState state) {
+  Widget _progressCard(BuildContext context, AppState state) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.sage,
+        color: context.c.sage,
         borderRadius: BorderRadius.circular(24),
         boxShadow: const [BoxShadow(color: Color(0x405E7857), blurRadius: 24, offset: Offset(0, 8))],
       ),
@@ -116,9 +116,9 @@ class HomeScreen extends StatelessWidget {
             width: 96,
             height: 96,
             child: CustomPaint(
-              painter: _RingPainter(state.progress),
+              painter: _RingPainter(state.progress, context.c.creamWarm),
               child: Center(
-                child: Text('%${state.progressPct}', style: serif(26, color: AppColors.cream, height: 1)),
+                child: Text('%${state.progressPct}', style: serif(26, color: context.c.onSage, height: 1)),
               ),
             ),
           ),
@@ -127,16 +127,16 @@ class HomeScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Çeyiziniz hazırlanıyor', style: serif(21, color: AppColors.cream, height: 1.2)),
+                Text('Çeyiziniz hazırlanıyor', style: serif(21, color: context.c.onSage, height: 1.2)),
                 const SizedBox(height: 6),
                 Text('${state.doneCount} ürün alındı · ${state.remainCount} ürün kaldı',
                     style: body(13, color: const Color(0xBFFAF6EC), height: 1.5)),
                 const SizedBox(height: 10),
                 Row(
                   children: [
-                    Flexible(child: _countPill(state.p1Initial, true, state.mineCount)),
+                    Flexible(child: _countPill(context, state.p1Initial, true, state.mineCount)),
                     const SizedBox(width: 6),
-                    Flexible(child: _countPill(state.p2Initial, false, state.partnerCount)),
+                    Flexible(child: _countPill(context, state.p2Initial, false, state.partnerCount)),
                   ],
                 ),
               ],
@@ -147,7 +147,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _countPill(String initial, bool isP1, int count) {
+  Widget _countPill(BuildContext context, String initial, bool isP1, int count) {
     return Container(
       padding: const EdgeInsets.fromLTRB(5, 4, 10, 4),
       decoration: BoxDecoration(color: const Color(0x24FAF6EC), borderRadius: BorderRadius.circular(999)),
@@ -160,14 +160,14 @@ class HomeScreen extends StatelessWidget {
             child: Text('$count ürün',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: body(11.5, color: AppColors.cream, weight: FontWeight.w600)),
+                style: body(11.5, color: context.c.onSage, weight: FontWeight.w600)),
           ),
         ],
       ),
     );
   }
 
-  Widget _categoryCard(AppState state, CategoryDef cat) {
+  Widget _categoryCard(BuildContext context, AppState state, CategoryDef cat) {
     final items = state.products.where((p) => p.cat == cat.name).toList();
     final done = items.where((p) => p.done).length;
     final pct = items.isEmpty ? 0.0 : done / items.length;
@@ -178,36 +178,43 @@ class HomeScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CategoryTile(tint: cat.tint, deep: cat.deep, initial: cat.name[0], size: 40, radius: 13, fontSize: 20),
+            CategoryTile(
+                tint: cat.tintFor(context),
+                deep: cat.deepFor(context),
+                initial: cat.name[0],
+                size: 40,
+                radius: 13,
+                fontSize: 20),
             const Spacer(),
             Text(cat.name, style: body(14, weight: FontWeight.w700)),
             const SizedBox(height: 2),
-            Text('$done / ${items.length} alındı', style: body(12, color: AppColors.muted)),
+            Text('$done / ${items.length} alındı', style: body(12, color: context.c.muted)),
             const SizedBox(height: 9),
-            ProgressTrack(value: pct, color: cat.deep, height: 5),
+            ProgressTrack(value: pct, color: cat.deepFor(context), height: 5),
           ],
         ),
       ),
     );
   }
 
-  Widget _recentCard(AppState state, Product item) {
+  Widget _recentCard(BuildContext context, AppState state, Product item) {
     final cat = catOf(item.cat);
     return GestureDetector(
       onTap: () => state.openDetail(item.id),
       child: Container(
         width: 132,
         padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), boxShadow: kCardShadow),
+        decoration: BoxDecoration(
+            color: context.c.card, borderRadius: BorderRadius.circular(18), boxShadow: cardShadowOf(context)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
               height: 92,
               width: double.infinity,
-              decoration: BoxDecoration(color: cat.tint, borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(color: cat.tintFor(context), borderRadius: BorderRadius.circular(12)),
               alignment: Alignment.center,
-              child: Text(item.initial, style: serif(34, color: cat.deep, height: 1)),
+              child: Text(item.initial, style: serif(34, color: cat.deepFor(context), height: 1)),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
@@ -217,7 +224,7 @@ class HomeScreen extends StatelessWidget {
             const Spacer(),
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 2, 4, 4),
-              child: Text(fmtTl(item.price), style: body(12.5, color: AppColors.muted)),
+              child: Text(fmtTl(item.price), style: body(12.5, color: context.c.muted)),
             ),
           ],
         ),
@@ -228,7 +235,8 @@ class HomeScreen extends StatelessWidget {
 
 class _RingPainter extends CustomPainter {
   final double progress;
-  _RingPainter(this.progress);
+  final Color arcColor;
+  _RingPainter(this.progress, this.arcColor);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -243,10 +251,11 @@ class _RingPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 7.2
       ..strokeCap = StrokeCap.round
-      ..color = AppColors.creamWarm;
+      ..color = arcColor;
     canvas.drawArc(Rect.fromCircle(center: center, radius: radius), -math.pi / 2, 2 * math.pi * progress, false, arc);
   }
 
   @override
-  bool shouldRepaint(_RingPainter oldDelegate) => oldDelegate.progress != progress;
+  bool shouldRepaint(_RingPainter oldDelegate) =>
+      oldDelegate.progress != progress || oldDelegate.arcColor != arcColor;
 }

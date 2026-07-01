@@ -31,7 +31,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
       children: [
         Text('Bütçe', style: serif(30)),
         const SizedBox(height: 2),
-        Text('Harcamalarınızı birlikte takip edin', style: body(13, color: AppColors.muted)),
+        Text('Harcamalarınızı birlikte takip edin', style: body(13, color: context.c.muted)),
         const SizedBox(height: 16),
         _budgetCard(state),
         const SizedBox(height: 12),
@@ -59,7 +59,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.sage,
+        color: context.c.sage,
         borderRadius: BorderRadius.circular(24),
         boxShadow: const [BoxShadow(color: Color(0x405E7857), blurRadius: 24, offset: Offset(0, 8))],
       ),
@@ -80,7 +80,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
                   width: 30,
                   height: 30,
                   decoration: const BoxDecoration(color: Color(0x26FAF6EC), shape: BoxShape.circle),
-                  child: const Icon(Icons.edit_outlined, size: 14, color: AppColors.cream),
+                  child: Icon(Icons.edit_outlined, size: 14, color: context.c.onSage),
                 ),
               ),
             ],
@@ -97,7 +97,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
                     style: body(16, weight: FontWeight.w700),
                     decoration: InputDecoration(
                       hintText: 'örn. 250000',
-                      hintStyle: body(16, color: AppColors.sand, weight: FontWeight.w700),
+                      hintStyle: body(16, color: context.c.sand, weight: FontWeight.w700),
                       filled: true,
                       fillColor: const Color(0xF2FAF6EC),
                       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
@@ -118,19 +118,19 @@ class _BudgetScreenState extends State<BudgetScreen> {
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-                    decoration: BoxDecoration(color: AppColors.ctaCream, borderRadius: BorderRadius.circular(13)),
-                    child: Text('Kaydet', style: body(14, color: AppColors.sageDeep, weight: FontWeight.w800)),
+                    decoration: BoxDecoration(color: context.c.onSage, borderRadius: BorderRadius.circular(13)),
+                    child: Text('Kaydet', style: body(14, color: context.c.sageDeep, weight: FontWeight.w800)),
                   ),
                 ),
               ],
             ),
           ] else ...[
             const SizedBox(height: 6),
-            Text(fmtTl(state.budget), style: serif(38, color: AppColors.cream, height: 1)),
+            Text(fmtTl(state.budget), style: serif(38, color: context.c.onSage, height: 1)),
           ],
           const SizedBox(height: 16),
           ProgressTrack(
-              value: state.budgetUsed, color: AppColors.creamWarm, trackColor: const Color(0x33FAF6EC), height: 8),
+              value: state.budgetUsed, color: context.c.creamWarm, trackColor: const Color(0x33FAF6EC), height: 8),
           const SizedBox(height: 10),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -149,7 +149,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
       style: body(12.5, color: const Color(0xBFFAF6EC)),
       children: [
         TextSpan(text: label),
-        TextSpan(text: value, style: body(12.5, color: AppColors.cream, weight: FontWeight.w700)),
+        TextSpan(text: value, style: body(12.5, color: context.c.onSage, weight: FontWeight.w700)),
       ],
     ));
   }
@@ -159,13 +159,13 @@ class _BudgetScreenState extends State<BudgetScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: over ? AppColors.warnBg : Colors.white,
+        color: over ? context.c.warnBg : context.c.card,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: over ? AppColors.warnBorder : Colors.white),
+        border: Border.all(color: over ? context.c.warnBorder : context.c.card),
       ),
       child: Row(
         children: [
-          Icon(Icons.info_outline, size: 20, color: over ? AppColors.warnIcon : AppColors.sageSoft),
+          Icon(Icons.info_outline, size: 20, color: over ? context.c.warnIcon : context.c.sageSoft),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -176,16 +176,16 @@ class _BudgetScreenState extends State<BudgetScreen> {
                       ? 'Planlanan toplam bütçeyi ${fmtTl(state.projected - state.budget)} aşıyor'
                       : 'Planlanan toplam bütçenin içinde',
                   style: body(13.5,
-                      weight: FontWeight.w700, color: over ? AppColors.warnTitle : AppColors.text),
+                      weight: FontWeight.w700, color: over ? context.c.warnTitle : context.c.text),
                 ),
                 const SizedBox(height: 2),
                 Text.rich(TextSpan(
-                  style: body(12.5, color: AppColors.muted, height: 1.45),
+                  style: body(12.5, color: context.c.muted, height: 1.45),
                   children: [
                     const TextSpan(text: 'Listenizin tamamı (alınanlar + alınacaklar) '),
                     TextSpan(
                         text: fmtTl(state.projected),
-                        style: body(12.5, color: AppColors.muted, weight: FontWeight.w700, height: 1.45)),
+                        style: body(12.5, color: context.c.muted, weight: FontWeight.w700, height: 1.45)),
                     const TextSpan(text: ' tutuyor.'),
                   ],
                 )),
@@ -216,7 +216,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
                 Text('$name harcadı',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: body(11, color: AppColors.muted, weight: FontWeight.w600)),
+                    style: body(11, color: context.c.muted, weight: FontWeight.w600)),
                 const SizedBox(height: 1),
                 Text(fmtTl(spent), style: body(15, weight: FontWeight.w800)),
               ],
@@ -238,11 +238,11 @@ class _BudgetScreenState extends State<BudgetScreen> {
         children: [
           Row(
             children: [
-              CategoryTile(tint: cat.tint, deep: cat.deep, initial: cat.name[0], size: 32, radius: 10, fontSize: 16),
+              CategoryTile(tint: cat.tintFor(context), deep: cat.deepFor(context), initial: cat.name[0], size: 32, radius: 10, fontSize: 16),
               const SizedBox(width: 10),
               Expanded(child: Text(cat.name, style: body(14, weight: FontWeight.w700))),
               Text.rich(TextSpan(
-                style: body(12.5, color: AppColors.muted),
+                style: body(12.5, color: context.c.muted),
                 children: [
                   TextSpan(text: fmtTl(spent), style: body(12.5, weight: FontWeight.w700)),
                   TextSpan(text: ' / ${fmtTl(total)}'),
@@ -251,7 +251,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
             ],
           ),
           const SizedBox(height: 11),
-          ProgressTrack(value: total == 0 ? 0 : spent / total, color: cat.deep, height: 6),
+          ProgressTrack(value: total == 0 ? 0 : spent / total, color: cat.deepFor(context), height: 6),
         ],
       ),
     );

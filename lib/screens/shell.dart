@@ -21,7 +21,7 @@ class MainShell extends StatelessWidget {
     final state = AppScope.of(context);
     final detail = state.detailProduct;
     return Scaffold(
-      backgroundColor: AppColors.cream,
+      backgroundColor: context.c.cream,
       body: Stack(
         children: [
           Positioned.fill(
@@ -87,14 +87,14 @@ class _TabBar extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
         child: Container(
           padding: EdgeInsets.fromLTRB(14, 10, 14, bottomInset > 0 ? bottomInset : 14),
-          decoration: const BoxDecoration(
-            color: AppColors.tabBarBg,
-            border: Border(top: BorderSide(color: AppColors.tabBarBorder)),
+          decoration: BoxDecoration(
+            color: context.c.tabBarBg,
+            border: Border(top: BorderSide(color: context.c.tabBarBorder)),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              for (final (tab, label, icon, activeIcon) in _defs) _tabItem(tab, label, icon, activeIcon),
+              for (final (tab, label, icon, activeIcon) in _defs) _tabItem(context, tab, label, icon, activeIcon),
             ],
           ),
         ),
@@ -102,9 +102,9 @@ class _TabBar extends StatelessWidget {
     );
   }
 
-  Widget _tabItem(AppTab tab, String label, IconData icon, IconData activeIcon) {
+  Widget _tabItem(BuildContext context, AppTab tab, String label, IconData icon, IconData activeIcon) {
     final active = state.tab == tab;
-    final color = active ? AppColors.sage : AppColors.tabIdle;
+    final color = active ? context.c.sage : context.c.tabIdle;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () => state.selectTab(tab),

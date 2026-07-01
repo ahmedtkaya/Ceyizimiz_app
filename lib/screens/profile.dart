@@ -33,7 +33,7 @@ class ProfileScreen extends StatelessWidget {
                         size: 62,
                         fontSize: 27,
                         serifFont: true,
-                        borderColor: Colors.white,
+                        borderColor: context.c.card,
                         borderWidth: 3),
                     Positioned(
                       left: 48,
@@ -43,7 +43,7 @@ class ProfileScreen extends StatelessWidget {
                           size: 62,
                           fontSize: 27,
                           serifFont: true,
-                          borderColor: Colors.white,
+                          borderColor: context.c.card,
                           borderWidth: 3),
                     ),
                   ],
@@ -56,16 +56,16 @@ class ProfileScreen extends StatelessWidget {
                 state.couple?.weddingDate != null
                     ? 'Düğün · ${fmtDateTr(state.couple!.weddingDate!)}'
                     : 'Düğün tarihinizi ekleyin',
-                style: body(13, color: AppColors.muted),
+                style: body(13, color: context.c.muted),
               ),
               const SizedBox(height: 18),
               Row(
                 children: [
-                  _stat('${state.totalCount}', 'Toplam ürün', AppColors.sage),
+                  _stat(context, '${state.totalCount}', 'Toplam ürün', context.c.sage),
                   const SizedBox(width: 10),
-                  _stat('${state.doneCount}', 'Alındı', AppColors.sage),
+                  _stat(context, '${state.doneCount}', 'Alındı', context.c.sage),
                   const SizedBox(width: 10),
-                  _stat('${state.favCount}', 'Favori', AppColors.heart),
+                  _stat(context, '${state.favCount}', 'Favori', context.c.heart),
                 ],
               ),
             ],
@@ -73,58 +73,71 @@ class ProfileScreen extends StatelessWidget {
         ),
         if (state.p2.isEmpty && state.couple != null) ...[
           const SizedBox(height: 14),
-          _inviteHint(state),
+          _inviteHint(context, state),
         ],
         const SizedBox(height: 14),
         Container(
-          decoration:
-              BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), boxShadow: kCardShadow),
+          decoration: BoxDecoration(
+              color: context.c.card, borderRadius: BorderRadius.circular(20), boxShadow: cardShadowOf(context)),
           child: Column(
             children: [
               _row(
-                iconBg: AppColors.sageChipBg,
-                icon: const Icon(Icons.ios_share, size: 16, color: AppColors.sage),
+                context,
+                iconBg: context.c.sageChipBg,
+                icon: Icon(Icons.ios_share, size: 16, color: context.c.sage),
                 label: 'Listeyi paylaş',
-                trailing: const Icon(Icons.chevron_right, size: 18, color: AppColors.sand),
+                trailing: Icon(Icons.chevron_right, size: 18, color: context.c.sand),
                 onTap: () => _shareInvite(state),
                 divider: true,
               ),
               _row(
+                context,
                 iconBg: const Color(0xFFEFE3DC),
                 icon: const Icon(Icons.calendar_today_outlined, size: 16, color: Color(0xFFA4705D)),
                 label: 'Düğün tarihi',
                 trailing: Text(
                   state.couple?.weddingDate != null ? fmtDateTr(state.couple!.weddingDate!) : 'Tarih ekleyin',
-                  style: body(13, color: AppColors.muted),
+                  style: body(13, color: context.c.muted),
                 ),
                 onTap: () => _pickWeddingDate(context, state),
                 divider: true,
               ),
               _row(
+                context,
                 iconBg: const Color(0xFFDFE5E3),
                 icon: const Icon(Icons.notifications_none, size: 16, color: Color(0xFF5E837C)),
                 label: 'Bildirimler',
-                trailing: _switch(state.notif),
+                trailing: _switch(context, state.notif),
                 onTap: state.toggleNotif,
                 divider: true,
               ),
               _row(
-                iconBg: AppColors.warnBg,
-                icon: const Icon(Icons.logout, size: 16, color: AppColors.warnIcon),
+                context,
+                iconBg: context.c.sageChipBg,
+                icon: Icon(Icons.dark_mode_outlined, size: 16, color: context.c.sage),
+                label: 'Karanlık Mod',
+                trailing: _switch(context, state.isDark),
+                onTap: state.toggleDarkMode,
+                divider: true,
+              ),
+              _row(
+                context,
+                iconBg: context.c.warnBg,
+                icon: Icon(Icons.logout, size: 16, color: context.c.warnIcon),
                 label: 'Çıkış yap',
-                trailing: const Icon(Icons.chevron_right, size: 18, color: AppColors.sand),
+                trailing: Icon(Icons.chevron_right, size: 18, color: context.c.sand),
                 onTap: () => _confirmLogout(context, state),
               ),
             ],
           ),
         ),
         const SizedBox(height: 22),
-        Center(child: Text('Çeyizimiz v1.0', style: body(12, color: AppColors.sand))),
+        Center(child: Text('Çeyizimiz v1.0', style: body(12, color: context.c.sand))),
       ],
     );
   }
 
-  Widget _inviteHint(AppState state) {
+  Widget _inviteHint(BuildContext context, AppState state) {
     return SoftCard(
       padding: const EdgeInsets.all(16),
       radius: 20,
@@ -135,7 +148,7 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             'Partneriniz kayıt olurken bu davet kodunu girerse listenizi birlikte yönetirsiniz.',
-            style: body(12.5, color: AppColors.muted, height: 1.45),
+            style: body(12.5, color: context.c.muted, height: 1.45),
           ),
           const SizedBox(height: 10),
           GestureDetector(
@@ -147,13 +160,13 @@ class ProfileScreen extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 11),
               decoration: BoxDecoration(
-                color: AppColors.sageChipBg,
+                color: context.c.sageChipBg,
                 borderRadius: BorderRadius.circular(13),
-                border: Border.all(color: AppColors.border),
+                border: Border.all(color: context.c.border),
               ),
               alignment: Alignment.center,
               child: Text(state.couple!.inviteCode,
-                  style: body(17, color: AppColors.sageDeep, weight: FontWeight.w800, letterSpacing: 3)),
+                  style: body(17, color: context.c.sageDeep, weight: FontWeight.w800, letterSpacing: 3)),
             ),
           ),
         ],
@@ -183,18 +196,18 @@ class ProfileScreen extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.cream,
+        backgroundColor: ctx.c.card,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
         title: Text('Çıkış yap', style: serif(22)),
         content: Text('Hesabınızdan çıkış yapmak istiyor musunuz?', style: body(14.5, height: 1.5)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text('Vazgeç', style: body(14, color: AppColors.muted, weight: FontWeight.w700)),
+            child: Text('Vazgeç', style: body(14, color: ctx.c.muted, weight: FontWeight.w700)),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text('Çıkış yap', style: body(14, color: AppColors.warnTitle, weight: FontWeight.w700)),
+            child: Text('Çıkış yap', style: body(14, color: ctx.c.warnTitle, weight: FontWeight.w700)),
           ),
         ],
       ),
@@ -204,23 +217,24 @@ class ProfileScreen extends StatelessWidget {
     }
   }
 
-  Widget _stat(String value, String label, Color color) {
+  Widget _stat(BuildContext context, String value, String label, Color color) {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
-        decoration: BoxDecoration(color: AppColors.cream, borderRadius: BorderRadius.circular(14)),
+        decoration: BoxDecoration(color: context.c.scaffoldBg, borderRadius: BorderRadius.circular(14)),
         child: Column(
           children: [
             Text(value, style: serif(22, color: color, height: 1.1)),
             const SizedBox(height: 2),
-            Text(label, style: body(11, color: AppColors.muted, weight: FontWeight.w600)),
+            Text(label, style: body(11, color: context.c.muted, weight: FontWeight.w600)),
           ],
         ),
       ),
     );
   }
 
-  Widget _row({
+  Widget _row(
+    BuildContext context, {
     required Color iconBg,
     required Widget icon,
     required String label,
@@ -234,7 +248,7 @@ class ProfileScreen extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
         decoration: divider
-            ? const BoxDecoration(border: Border(bottom: BorderSide(color: AppColors.divider)))
+            ? BoxDecoration(border: Border(bottom: BorderSide(color: context.c.divider)))
             : null,
         child: Row(
           children: [
@@ -253,14 +267,14 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _switch(bool on) {
+  Widget _switch(BuildContext context, bool on) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       width: 46,
       height: 28,
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: on ? AppColors.sage : AppColors.knobOff,
+        color: on ? context.c.sage : context.c.knobOff,
         borderRadius: BorderRadius.circular(999),
       ),
       child: AnimatedAlign(
@@ -269,10 +283,10 @@ class ProfileScreen extends StatelessWidget {
         child: Container(
           width: 22,
           height: 22,
-          decoration: const BoxDecoration(
-            color: Colors.white,
+          decoration: BoxDecoration(
+            color: context.c.knob,
             shape: BoxShape.circle,
-            boxShadow: [BoxShadow(color: Color(0x33000000), blurRadius: 4, offset: Offset(0, 1))],
+            boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 4, offset: Offset(0, 1))],
           ),
         ),
       ),

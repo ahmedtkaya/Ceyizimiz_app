@@ -28,7 +28,7 @@ class Avatar extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: isP1 ? AppColors.p1Bg : AppColors.p2Bg,
+        color: isP1 ? context.c.p1Bg : context.c.p2Bg,
         shape: BoxShape.circle,
         border: borderColor != null ? Border.all(color: borderColor!, width: borderWidth) : null,
       ),
@@ -36,8 +36,8 @@ class Avatar extends StatelessWidget {
       child: Text(
         initial,
         style: serifFont
-            ? serif(fontSize, color: isP1 ? AppColors.p1Fg : AppColors.p2Fg, height: 1)
-            : body(fontSize, color: isP1 ? AppColors.p1Fg : AppColors.p2Fg, weight: FontWeight.w700, height: 1),
+            ? serif(fontSize, color: isP1 ? context.c.p1Fg : context.c.p2Fg, height: 1)
+            : body(fontSize, color: isP1 ? context.c.p1Fg : context.c.p2Fg, weight: FontWeight.w700, height: 1),
       ),
     );
   }
@@ -76,14 +76,14 @@ class CategoryTile extends StatelessWidget {
 class ProgressTrack extends StatelessWidget {
   final double value;
   final Color color;
-  final Color trackColor;
+  final Color? trackColor;
   final double height;
 
   const ProgressTrack({
     super.key,
     required this.value,
     required this.color,
-    this.trackColor = AppColors.track,
+    this.trackColor,
     this.height = 6,
   });
 
@@ -95,7 +95,7 @@ class ProgressTrack extends StatelessWidget {
         height: height,
         child: Stack(
           children: [
-            Container(color: trackColor),
+            Container(color: trackColor ?? context.c.track),
             FractionallySizedBox(
               widthFactor: value.clamp(0.0, 1.0),
               child: Container(
@@ -113,21 +113,24 @@ class SoftCard extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
   final double radius;
-  final Color color;
+  final Color? color;
 
   const SoftCard({
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(16),
     this.radius = 20,
-    this.color = Colors.white,
+    this.color,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: padding,
-      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(radius), boxShadow: kCardShadow),
+      decoration: BoxDecoration(
+          color: color ?? context.c.card,
+          borderRadius: BorderRadius.circular(radius),
+          boxShadow: cardShadowOf(context)),
       child: child,
     );
   }
@@ -147,12 +150,12 @@ class SelectChip extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
         decoration: BoxDecoration(
-          color: active ? AppColors.sage : Colors.white,
+          color: active ? context.c.sage : context.c.card,
           borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: active ? AppColors.sage : AppColors.border),
+          border: Border.all(color: active ? context.c.sage : context.c.border),
         ),
         child: Text(label,
-            style: body(13, color: active ? AppColors.cream : AppColors.chipText, weight: FontWeight.w600)),
+            style: body(13, color: active ? context.c.onSage : context.c.chipText, weight: FontWeight.w600)),
       ),
     );
   }
@@ -165,30 +168,34 @@ class AppToast extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Toast arka planı normalde koyu (AppColors.text); koyu temada bu ton
+    // metinle karışacağından ayrı bir koyu çip rengi kullanılır.
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final bg = dark ? const Color(0xFF3A3630) : context.c.text;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 11),
       decoration: BoxDecoration(
-        color: AppColors.text,
+        color: bg,
         borderRadius: BorderRadius.circular(999),
         boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 24, offset: Offset(0, 8))],
       ),
-      child: Text(message, style: body(13.5, color: AppColors.cream, weight: FontWeight.w600)),
+      child: Text(message, style: body(13.5, color: context.c.onSage, weight: FontWeight.w600)),
     );
   }
 }
 
-InputDecoration fieldDecoration(String hint) => InputDecoration(
+InputDecoration fieldDecoration(BuildContext context, String hint) => InputDecoration(
       hintText: hint,
-      hintStyle: body(15, color: AppColors.sand),
+      hintStyle: body(15, color: context.c.sand),
       filled: true,
-      fillColor: Colors.white,
+      fillColor: context.c.fieldFill,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.border),
+        borderSide: BorderSide(color: context.c.border),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.sage),
+        borderSide: BorderSide(color: context.c.sage),
       ),
     );
