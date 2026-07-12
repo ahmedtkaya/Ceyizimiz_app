@@ -6,7 +6,13 @@ class CategoryDef {
   final Color deep;
   final Color tintDark;
   final Color deepDark;
-  const CategoryDef(this.name, this.tint, this.deep, this.tintDark, this.deepDark);
+  const CategoryDef(
+    this.name,
+    this.tint,
+    this.deep,
+    this.tintDark,
+    this.deepDark,
+  );
 
   /// Yüzeyin parlaklığına göre uygun arka plan tonunu döndürür.
   Color tintFor(BuildContext context) =>
@@ -18,15 +24,59 @@ class CategoryDef {
 }
 
 const kCats = [
-  CategoryDef('Mutfak', Color(0xFFEFDFC0), Color(0xFFA07E3D), Color(0xFF3A3323), Color(0xFFCBA968)),
-  CategoryDef('Beyaz Eşya', Color(0xFFE2E2D8), Color(0xFF71776A), Color(0xFF33342E), Color(0xFFA0A594)),
-  CategoryDef('Yatak Odası', Color(0xFFECD8D0), Color(0xFFA4705D), Color(0xFF3B302B), Color(0xFFD69A85)),
-  CategoryDef('Banyo', Color(0xFFD7E3E0), Color(0xFF5E837C), Color(0xFF2C3634), Color(0xFF8FB3AB)),
-  CategoryDef('Salon', Color(0xFFDFE6CE), Color(0xFF6D7F52), Color(0xFF33382B), Color(0xFFA0B37E)),
-  CategoryDef('Elektronik', Color(0xFFDDDCE7), Color(0xFF6B6A88), Color(0xFF33323C), Color(0xFF9E9CC0)),
+  CategoryDef(
+    'Mutfak',
+    Color(0xFFEFDFC0),
+    Color(0xFFA07E3D),
+    Color(0xFF3A3323),
+    Color(0xFFCBA968),
+  ),
+  CategoryDef(
+    'Beyaz Eşya',
+    Color(0xFFE2E2D8),
+    Color(0xFF71776A),
+    Color(0xFF33342E),
+    Color(0xFFA0A594),
+  ),
+  CategoryDef(
+    'Yatak Odası',
+    Color(0xFFECD8D0),
+    Color(0xFFA4705D),
+    Color(0xFF3B302B),
+    Color(0xFFD69A85),
+  ),
+  CategoryDef(
+    'Banyo',
+    Color(0xFFD7E3E0),
+    Color(0xFF5E837C),
+    Color(0xFF2C3634),
+    Color(0xFF8FB3AB),
+  ),
+  CategoryDef(
+    'Salon',
+    Color(0xFFDFE6CE),
+    Color(0xFF6D7F52),
+    Color(0xFF33382B),
+    Color(0xFFA0B37E),
+  ),
+  CategoryDef(
+    'Elektronik',
+    Color(0xFFDDDCE7),
+    Color(0xFF6B6A88),
+    Color(0xFF33323C),
+    Color(0xFF9E9CC0),
+  ),
+  CategoryDef(
+    'Kişisel',
+    Color(0xFFECD8D0),
+    Color(0xFFA4705D),
+    Color(0xFF3B302B),
+    Color(0xFFD69A85),
+  ),
 ];
 
-CategoryDef catOf(String name) => kCats.firstWhere((c) => c.name == name, orElse: () => kCats.first);
+CategoryDef catOf(String name) =>
+    kCats.firstWhere((c) => c.name == name, orElse: () => kCats.first);
 
 class Product {
   final String id;
@@ -72,7 +122,8 @@ class Product {
     );
   }
 
-  String get initial => name.trim().isEmpty ? '?' : name.trim()[0].toUpperCase();
+  String get initial =>
+      name.trim().isEmpty ? '?' : name.trim()[0].toUpperCase();
 }
 
 class AuthUser {
@@ -91,12 +142,12 @@ class AuthUser {
   });
 
   factory AuthUser.fromJson(Map<String, dynamic> j) => AuthUser(
-        id: j['id'] as String,
-        email: j['email'] as String,
-        name: j['name'] as String,
-        coupleId: j['couple_id'] as String?,
-        notificationsEnabled: j['notifications_enabled'] as bool,
-      );
+    id: j['id'] as String,
+    email: j['email'] as String,
+    name: j['name'] as String,
+    coupleId: j['couple_id'] as String?,
+    notificationsEnabled: j['notifications_enabled'] as bool,
+  );
 }
 
 class CoupleInfo {
@@ -148,25 +199,41 @@ class CoupleInfo {
     );
   }
 
-  CoupleInfo copyWith({int? budget, DateTime? weddingDate, String? inviteCode}) =>
-      CoupleInfo(
-        id: id,
-        budget: budget ?? this.budget,
-        weddingDate: weddingDate ?? this.weddingDate,
-        inviteCode: inviteCode ?? this.inviteCode,
-        partnerId: partnerId,
-        partnerName: partnerName,
-      );
+  CoupleInfo copyWith({
+    int? budget,
+    DateTime? weddingDate,
+    String? inviteCode,
+  }) => CoupleInfo(
+    id: id,
+    budget: budget ?? this.budget,
+    weddingDate: weddingDate ?? this.weddingDate,
+    inviteCode: inviteCode ?? this.inviteCode,
+    partnerId: partnerId,
+    partnerName: partnerName,
+  );
 }
 
 String fmtTl(int n) {
-  final s = n.toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '.');
+  final s = n.toString().replaceAllMapped(
+    RegExp(r'\B(?=(\d{3})+(?!\d))'),
+    (_) => '.',
+  );
   return '₺$s';
 }
 
 const _trMonths = [
-  'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
-  'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık',
+  'Ocak',
+  'Şubat',
+  'Mart',
+  'Nisan',
+  'Mayıs',
+  'Haziran',
+  'Temmuz',
+  'Ağustos',
+  'Eylül',
+  'Ekim',
+  'Kasım',
+  'Aralık',
 ];
 
 String fmtDateTr(DateTime d) => '${d.day} ${_trMonths[d.month - 1]} ${d.year}';
