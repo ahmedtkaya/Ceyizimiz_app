@@ -5,6 +5,7 @@ import '../app_state.dart';
 import '../models.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/wedding_countdown.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -70,6 +71,11 @@ class ProfileScreen extends StatelessWidget {
               ),
             ],
           ),
+        ),
+        const SizedBox(height: 14),
+        WeddingCountdown(
+          weddingDate: state.couple?.weddingDate,
+          onTap: () => _pickWeddingDate(context, state),
         ),
         if (state.p2.isEmpty && state.couple != null) ...[
           const SizedBox(height: 14),
