@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../api/api_client.dart';
 import '../app_state.dart';
 import '../models.dart';
 import '../theme.dart';
@@ -133,6 +134,16 @@ class ProfileScreen extends StatelessWidget {
                 label: 'Çıkış yap',
                 trailing: Icon(Icons.chevron_right, size: 18, color: context.c.sand),
                 onTap: () => _confirmLogout(context, state),
+                divider: true,
+              ),
+              _row(
+                context,
+                iconBg: const Color(0xFFF3DEDE),
+                icon: const Icon(Icons.delete_outline, size: 16, color: Color(0xFFB3504A)),
+                label: 'Hesabı sil',
+                labelColor: const Color(0xFFB3504A),
+                trailing: Icon(Icons.chevron_right, size: 18, color: context.c.sand),
+                onTap: () => _confirmDeleteAccount(context, state),
               ),
             ],
           ),
@@ -223,6 +234,14 @@ class ProfileScreen extends StatelessWidget {
     }
   }
 
+  Future<void> _confirmDeleteAccount(BuildContext context, AppState state) {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => _DeleteAccountDialog(state: state),
+    );
+  }
+
   Widget _stat(BuildContext context, String value, String label, Color color) {
     return Expanded(
       child: Container(
@@ -247,6 +266,7 @@ class ProfileScreen extends StatelessWidget {
     required Widget trailing,
     VoidCallback? onTap,
     bool divider = false,
+    Color? labelColor,
   }) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -265,7 +285,7 @@ class ProfileScreen extends StatelessWidget {
               child: Center(child: icon),
             ),
             const SizedBox(width: 12),
-            Expanded(child: Text(label, style: body(14.5, weight: FontWeight.w600))),
+            Expanded(child: Text(label, style: body(14.5, weight: FontWeight.w600, color: labelColor))),
             trailing,
           ],
         ),
@@ -296,6 +316,141 @@ class ProfileScreen extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _DeleteAccountDialog extends StatefulWidget {
+  const _DeleteAccountDialog({required this.state});
+
+  final AppState state;
+
+  @override
+  State<_DeleteAccountDialog> createState() => _DeleteAccountDialogState();
+}
+
+class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
+  final _controller = TextEditingController();
+  bool _deleting = false;
+  String? _error;
+
+  bool get _canDelete => _controller.text.trim().toLowerCase() == 'delete';
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _delete() async {
+    setState(() {
+      _deleting = true;
+      _error = null;
+    });
+    try {
+      await widget.state.deleteAccount();
+      // Silme başarılı: token'lar temizlendi, phase loggedOut oldu.
+      // Login ekranının üstünde kalmaması için dialog kapatılır.
+      if (mounted) Navigator.of(context).pop();
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      if (e.statusCode == 401) {
+        // Oturum zaten sonlanmış; forceLogout tetiklendi, dialog kapansın.
+        Navigator.of(context).pop();
+        return;
+      }
+      setState(() {
+        _deleting = false;
+        _error = e.message;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const danger = Color(0xFFB3504A);
+    return AlertDialog(
+      backgroundColor: context.c.card,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      title: Text('Hesabını silmek üzeresin', style: serif(22)),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Bu işlem geri alınamaz. Hesabın kalıcı olarak silinecek ve uygulamadan çıkış yapılacak.',
+            style: body(14.5, height: 1.5),
+          ),
+          if (widget.state.p2.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              'Eklediğin ürünler partnerinin listesinde kalmaya devam edecek.',
+              style: body(13, color: context.c.muted, height: 1.5),
+            ),
+          ],
+          const SizedBox(height: 14),
+          Text.rich(
+            TextSpan(
+              style: body(13.5, color: context.c.muted, height: 1.5),
+              children: [
+                const TextSpan(text: 'Devam etmek için aşağıya '),
+                TextSpan(text: 'delete', style: body(13.5, weight: FontWeight.w800, color: danger)),
+                const TextSpan(text: ' yaz.'),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          TextField(
+            controller: _controller,
+            enabled: !_deleting,
+            autocorrect: false,
+            enableSuggestions: false,
+            autofocus: true,
+            style: body(15, weight: FontWeight.w600),
+            decoration: InputDecoration(
+              hintText: 'delete',
+              hintStyle: body(15, color: context.c.sand),
+              filled: true,
+              fillColor: context.c.scaffoldBg,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(13),
+                borderSide: BorderSide.none,
+              ),
+            ),
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: 10),
+            Text(_error!, style: body(13, color: danger, height: 1.4)),
+          ],
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: _deleting ? null : () => Navigator.of(context).pop(),
+          child: Text('Vazgeç', style: body(14, color: context.c.muted, weight: FontWeight.w700)),
+        ),
+        TextButton(
+          onPressed: _canDelete && !_deleting ? _delete : null,
+          child: _deleting
+              ? const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2, color: danger),
+                )
+              : Text(
+                  'Sil',
+                  style: body(14,
+                      color: _canDelete ? danger : context.c.sand, weight: FontWeight.w700),
+                ),
+        ),
+      ],
     );
   }
 }

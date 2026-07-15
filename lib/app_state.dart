@@ -183,6 +183,14 @@ class AppState extends ChangeNotifier {
     forceLogout();
   }
 
+  Future<void> deleteAccount() async {
+    await api.delete('/users/me', body: {'confirmation': 'delete'});
+    // 204 sonrası token'lar hemen temizlenmeli; aksi halde arka planda
+    // atılan bir istek 401 alıp refresh döngüsüne girer.
+    await tokens.clear();
+    forceLogout();
+  }
+
   void forceLogout() {
     me = null;
     couple = null;

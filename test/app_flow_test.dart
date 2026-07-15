@@ -162,7 +162,15 @@ class FakeApi extends ApiClient {
   }
 
   @override
-  Future<dynamic> delete(String path) async {
+  Future<dynamic> delete(String path, {Object? body}) async {
+    if (path == '/users/me') {
+      final confirmation =
+          ((body as Map?)?['confirmation'] as String?)?.trim().toLowerCase();
+      if (confirmation != 'delete') {
+        throw ApiException(400, "Onay metni hatalı. Silmek için 'delete' yazın.");
+      }
+      return null;
+    }
     products.removeWhere((x) => 'products/${x['id']}' == path.substring(1));
     return null;
   }
@@ -321,5 +329,38 @@ void main() {
 
     expect(appStateOf(tester).isDark, isTrue);
     expect(tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode, ThemeMode.dark);
+  });
+
+  testWidgets('account deletion requires confirmation text and logs out', (tester) async {
+    await login(tester);
+    await tester.tap(find.text('Profil'));
+    await tester.pumpAndSettle();
+
+    // Satır alt navigasyonun arkasında kalmasın diye listenin sonuna kadar kaydır.
+    await tester.scrollUntilVisible(find.text('Çeyizimiz v1.0'), 200,
+        scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hesabı sil'));
+    await tester.pumpAndSettle();
+    expect(find.text('Hesabını silmek üzeresin'), findsOneWidget);
+
+    // Input boşken ve yanlış metinle Sil pasif.
+    TextButton silButton() => tester.widget<TextButton>(find.widgetWithText(TextButton, 'Sil'));
+    expect(silButton().onPressed, isNull);
+    await tester.enterText(find.byType(TextField), 'sil');
+    await tester.pump();
+    expect(silButton().onPressed, isNull);
+
+    // Doğru metin (büyük/küçük harf duyarsız) butonu aktifleştirir.
+    await tester.enterText(find.byType(TextField), ' Delete ');
+    await tester.pump();
+    expect(silButton().onPressed, isNotNull);
+
+    await tester.tap(find.widgetWithText(TextButton, 'Sil'));
+    await tester.pumpAndSettle();
+
+    // Login ekranına dönüldü, token'lar temizlendi.
+    expect(find.text('Yeni yuvanızı birlikte hazırlayın', findRichText: true), findsOneWidget);
+    expect(appStateOf(tester).tokens.hasSession, isFalse);
   });
 }
